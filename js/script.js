@@ -1,24 +1,10 @@
-// Small Coming Soon Popup
-const comingPopup = document.getElementById('comingPopup');
-const closePopup = document.getElementById('closePopup');
-
-if (comingPopup) {
-  setTimeout(() => {
-    comingPopup.classList.add('show');
-  }, 350);
+// Subtle interactive glow following cursor on halo
+const halo = document.querySelector('.halo');
+if (halo) {
+  window.addEventListener('mousemove', (e) => {
+    const xPct = 50 + ((e.clientX / window.innerWidth) - 0.5) * 12;
+    const yPct = 42 + ((e.clientY / window.innerHeight) - 0.5) * 12;
+    halo.style.left = `${xPct}%`;
+    halo.style.top = `${yPct}%`;
+  }, { passive: true });
 }
-
-if (closePopup && comingPopup) {
-  closePopup.addEventListener('click', () => {
-    comingPopup.classList.remove('show');
-  });
-}
-
-// Subtle Cursor Spotlight on Service Cards
-document.querySelectorAll('.service-card').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  });
-});
