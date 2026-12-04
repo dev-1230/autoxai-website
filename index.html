@@ -32,17 +32,17 @@
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="dragCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <div class="halo" aria-hidden="true"></div>
 
   <div class="shell">
-    <header>
-      <a href="/" class="brand">
-        <img src="assets/images/logo.png" alt="Autoxai Logo" class="brand-img" />
-        Autox<span>ai</span>
-      </a>
-    </header>
-
     <main class="center-stage">
+      <div class="brand-showcase">
+        <img src="assets/images/logo.png" alt="Autoxai Logo" class="hero-logo" id="heroLogo" />
+        <div class="brand-wordmark">Autox<span>ai</span></div>
+      </div>
+
       <div class="status-badge">
         <span class="dot" aria-hidden="true"></span>
         Coming Soon

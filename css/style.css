@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Autoxai — Minimal, High-Craft Coming Soon Page
+   Autoxai — Minimal, Interactive Coming Soon Page
    ========================================================================== */
 
 *, *::before, *::after {
@@ -24,7 +24,7 @@
 }
 
 html, body {
-  height: 100%;
+  min-height: 100%;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -37,13 +37,13 @@ a {
   color: inherit;
 }
 
-/* Subtle Grid & Breathing Halo */
+/* Subtle Grid & Interactive Drag Canvas */
 .bg-grid {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(circle at 50% 45%, #000 20%, transparent 78%);
   -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 20%, transparent 78%);
@@ -51,12 +51,34 @@ a {
   z-index: 0;
 }
 
+#dragCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 212, 170, 0.14) 0%, rgba(108, 99, 255, 0.09) 42%, transparent 72%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(-50%, -50%, 0);
+  will-change: transform;
+}
+
 .halo {
   position: fixed;
-  top: 42%;
+  top: 38%;
   left: 50%;
-  width: 640px;
-  height: 420px;
+  width: 680px;
+  height: 440px;
   transform: translate(-50%, -50%);
   background: radial-gradient(ellipse at center, rgba(108, 99, 255, 0.22) 0%, rgba(0, 212, 170, 0.12) 45%, transparent 72%);
   filter: blur(90px);
@@ -79,59 +101,69 @@ a {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 2.25rem 6%;
+  padding: 2rem 6% 1.75rem;
   text-align: center;
 }
 
-/* Top Brand */
-.brand {
-  display: inline-flex;
+/* Center Content */
+.center-stage {
+  max-width: 700px;
+  width: 100%;
+  margin: auto 0;
+  padding: 1rem 0;
+}
+
+/* Big Centered Logo + Autoxai Wordmark Below (no space) */
+.brand-showcase {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
-  font-size: 1.5rem;
+  justify-content: center;
+  margin-bottom: 1.35rem;
+  animation: slideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-logo {
+  width: clamp(110px, 16vw, 152px);
+  height: clamp(110px, 16vw, 152px);
+  object-fit: contain;
+  filter: drop-shadow(0 0 28px rgba(0, 212, 170, 0.35));
+  transition: transform 0.18s ease-out, filter 0.25s ease;
+  will-change: transform;
+  margin-bottom: 0.55rem;
+}
+
+.brand-wordmark {
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  animation: fadeIn 0.7s ease both;
+  line-height: 1;
+  color: var(--text);
 }
 
-.brand-img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 14px rgba(0, 212, 170, 0.38));
-}
-
-.brand span {
+.brand-wordmark span {
   background: var(--grad);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Center Content */
-.center-stage {
-  max-width: 680px;
-  width: 100%;
-  margin: auto 0;
-  padding: 2rem 0;
-}
-
 .status-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.42rem 1rem;
+  padding: 0.4rem 1rem;
   border-radius: 999px;
   background: rgba(0, 212, 170, 0.08);
   border: 1px solid rgba(0, 212, 170, 0.28);
   color: var(--accent2);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin-bottom: 1.85rem;
-  animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+  margin-bottom: 1.15rem;
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
 }
 
 .dot {
@@ -150,25 +182,25 @@ a {
 }
 
 .title {
-  font-size: clamp(2.8rem, 7vw, 4.75rem);
+  font-size: clamp(2.4rem, 5.5vw, 4.1rem);
   font-weight: 800;
-  line-height: 1.04;
+  line-height: 1.05;
   letter-spacing: -0.04em;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
   background: linear-gradient(180deg, #ffffff 0%, #c8d0e8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+  animation: slideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
 .subtitle {
-  font-size: clamp(1rem, 2.1vw, 1.18rem);
+  font-size: clamp(0.98rem, 2vw, 1.12rem);
   color: var(--text-dim);
   line-height: 1.65;
   max-width: 540px;
-  margin: 0 auto 2rem;
-  animation: slideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+  margin: 0 auto 1.65rem;
+  animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
 }
 
 .subtitle strong {
@@ -182,8 +214,8 @@ a {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
-  margin-bottom: 2.5rem;
-  animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+  margin-bottom: 2rem;
+  animation: slideUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
 }
 
 .srv-pill {
@@ -215,7 +247,7 @@ a {
   width: 140px;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
-  margin: 0 auto 2rem;
+  margin: 0 auto 1.75rem;
   animation: fadeIn 1s ease 0.3s both;
 }
 
@@ -226,7 +258,7 @@ a {
   align-items: center;
   gap: 0.9rem;
   flex-wrap: wrap;
-  animation: slideUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+  animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
 }
 
 .btn-call {
@@ -234,7 +266,7 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  padding: 0.88rem 1.65rem;
+  padding: 0.86rem 1.6rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border);
@@ -255,7 +287,7 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  padding: 0.88rem 1.75rem;
+  padding: 0.86rem 1.7rem;
   border-radius: 999px;
   background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
   color: #fff;
@@ -279,6 +311,7 @@ a {
   gap: 0.75rem;
   flex-wrap: wrap;
   justify-content: center;
+  padding-top: 1.25rem;
   animation: fadeIn 1s ease 0.4s both;
 }
 
